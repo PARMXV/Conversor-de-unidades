@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversor de Unidades</title>
+  <meta name="description" content="Conversor de unidades moderno para longitud, peso y temperatura. Conversiones instantáneas con validación en tiempo real." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background particles -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <div>
+          <h1>Conversor de Unidades</h1>
+          <p class="subtitle">Conversiones instantáneas y precisas</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Category Tabs -->
+    <nav class="category-nav" role="navigation" aria-label="Categorías de conversión">
+      <button class="cat-btn active" id="btn-longitud" data-category="longitud" onclick="switchCategory('longitud')">
+        <span class="cat-icon">📏</span>
+        <span>Longitud</span>
+      </button>
+      <button class="cat-btn" id="btn-peso" data-category="peso" onclick="switchCategory('peso')">
+        <span class="cat-icon">⚖️</span>
+        <span>Peso</span>
+      </button>
+      <button class="cat-btn" id="btn-temperatura" data-category="temperatura" onclick="switchCategory('temperatura')">
+        <span class="cat-icon">🌡️</span>
+        <span>Temperatura</span>
+      </button>
+    </nav>
+
+    <!-- Converter Card -->
+    <main class="converter-card" id="converter-card">
+      <div class="card-glow"></div>
+
+      <!-- Input Section -->
+      <div class="converter-body">
+        <div class="field-group">
+          <label for="input-value" class="field-label">Valor a convertir</label>
+          <div class="input-wrapper">
+            <input
+              type="number"
+              id="input-value"
+              class="field-input"
+              placeholder="0"
+              step="any"
+              oninput="convert()"
+              aria-label="Valor de entrada"
+            />
+            <div class="input-border"></div>
+          </div>
+          <span class="error-msg" id="error-msg" role="alert" aria-live="polite"></span>
+        </div>
+
+        <div class="units-row">
+          <div class="unit-select-wrapper">
+            <label for="from-unit" class="field-label">De</label>
+            <select id="from-unit" class="unit-select" onchange="convert()" aria-label="Unidad de origen">
+            </select>
+          </div>
+
+          <button class="swap-btn" id="swap-btn" onclick="swapUnits()" title="Intercambiar unidades" aria-label="Intercambiar unidades">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 16V4m0 0L3 8m4-4l4 4"/>
+              <path d="M17 8v12m0 0l4-4m-4 4l-4-4"/>
+            </svg>
+          </button>
+
+          <div class="unit-select-wrapper">
+            <label for="to-unit" class="field-label">A</label>
+            <select id="to-unit" class="unit-select" onchange="convert()" aria-label="Unidad de destino">
+            </select>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div class="result-section" id="result-section">
+          <div class="result-label">Resultado</div>
+          <div class="result-value" id="result-value">—</div>
+          <div class="result-formula" id="result-formula"></div>
+        </div>
+
+        <!-- Quick converts -->
+        <div class="quick-section">
+          <p class="quick-title">Conversiones rápidas</p>
+          <div class="quick-grid" id="quick-grid"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Developed with ❤️ · Programación Web</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
